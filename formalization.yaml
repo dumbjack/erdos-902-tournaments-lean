@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: erdos_902_tournaments
+  description: Unified Lean 4 formalization of Erdős (1963) upper bound and Szekeres–Szekeres (1965) lower bound and f(3) = 19 for Schütte tournaments (Erdős Problem 902).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05D40
+sources:
+- title: On a problem of Schütte and Erdős
+  authors:
+  - Esther Szekeres
+  - George Szekeres
+  location: The Mathematical Gazette, Vol. 49, No. 369 (1965), pp. 290–293
+  type: paper
+  relationship: formalizes
+  note: 'Proves the general lower bound f(n) ≥ (n + 2)·2^(n - 1) - 1 (formalized as Erdos902.erdos_902.variants.szekeres_lower) and the exact value f(3) = 19 via the 19-vertex Paley tournament (formalized as Erdos902.erdos_902.variants.szekeres_f_three). Target theorems in this unified bundle: Erdos902.erdos_902.variants.szekeres_f_three, Erdos902.erdos_902.variants.szekeres_lower, Erdos902.erdos_902.variants.erdos_upper.'
+- title: On a problem in graph theory
+  authors:
+  - Paul Erdős
+  location: The Mathematical Gazette, Vol. 47, No. 361 (1963), pp. 220–223
+  type: paper
+  relationship: references
+  note: Introduces Schütte's tournament problem f(n) and proves existence of a tournament with property S_n for every n via counting.
+- title: On a problem in graph theory
+  authors:
+  - Paul Erdős
+  location: The Mathematical Gazette 47 (1963), pp. 220–223
+  type: paper
+  relationship: formalizes
+  note: Proves the probabilistic upper bound Erdos902.erdos_902.variants.erdos_upper for Schütte tournaments.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/902.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/902.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: Erdos902.erdos_902.variants.szekeres_f_three, Erdos902.erdos_902.variants.szekeres_lower, Erdos902.erdos_902.variants.erdos_upper.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/902.lean
+  relationship: adapts
+  note: Adapted all 3 target statements from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/dumbjack/erdos-902-szekeres-lean/tree/5720a507252bf6776123ffe857ecc39bc2845151
+  relationship: supersedes
+  note: Consolidated into unified repository erdos-902-tournaments-lean.
+- id: https://github.com/dumbjack/erdos-902-upper-bound-lean/tree/44c15b2626d47a820d2f40efa5c6598d2c894b11
+  relationship: supersedes
+  note: Consolidated into unified repository erdos-902-tournaments-lean.
+status:
+  scope: Unified Lean 4 formalization of 3 theorems from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/902.lean); 0 sorry in Solution, while Challenge.lean intentionally retains sorry placeholders for comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean compilation, axiom checks, and upstream alignment checks. No independent human review of the mathematical proofs is claimed.
+alignment:
+  namespace: Erdos902
+  statements:
+  - name: erdos_902.variants.szekeres_f_three
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/902.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: erdos_902.variants.szekeres_lower
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/902.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: erdos_902.variants.erdos_upper
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/902.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
